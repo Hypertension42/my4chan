@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anonymous BBS - Board /1/</title>
+    <style>
+        /* 4chan 经典的淡黄偏红配色 */
+        body { background-color: #ffffee; color: #800000; font-family: arial,helvetica,sans-serif; margin: 0; padding: 20px; }
+        .boardTitle { text-align: center; font-size: 28px; font-weight: bold; margin-bottom: 20px; }
+        
+        /* 主帖样式 (OP) */
+        .thread { margin-bottom: 20px; border-bottom: 2px solid #d9bfb7; padding-bottom: 10px; }
+        .opContainer { display: block; }
+        .postInfo { font-size: 13px; color: #117743; }
+        .content { margin: 15px 0; white-space: pre-wrap; }
+
+        /* 回复样式 (Replies) - 经典的淡紫色背景和缩进 */
+        .replyContainer { 
+            display: table; 
+            background-color: #f0e0d6; 
+            border: 1px solid #d9bfb7; 
+            margin: 5px 0 5px 40px; 
+            padding: 5px 10px;
+        }
+        .reply { display: table-cell; }
+        .postNum { color: #cc1105; text-decoration: none; }
+        
+        /* 发帖表单样式 */
+        .postForm { text-align: center; margin-bottom: 30px; }
+        table { margin: 0 auto; text-align: left; background: #eeaa88; border: 1px solid #000; }
+    </style>
+</head>
+<body>
+    <div class="boardTitle">/1/ - 软件调试与日语歌</div>
+
+    <div class="postForm">
+        <table>
+            <tr><td>Name</td><td><input type="text" value="Anonymous"></td></tr>
+            <tr><td>Comment</td><td><textarea rows="4" cols="30"></textarea></td></tr>
+            <tr><td colspan="2" style="text-align:center"><button>Post</button></td></tr>
+        </table>
+    </div>
+
+    <hr>
+
+    {% for thread in threads %}
+    <div class="thread">
+        <div class="opContainer">
+            <span class="postInfo">
+                <b>{{ thread.title or "无标题" }}</b> 
+                Anonymous {{ thread.created_at }} No.{{ thread.id }}
+            </span>
+            <div class="content">{{ thread.content or "[无内容]" }}</div>
+        </div>
+
+        {% for reply in thread.replies %}
+        <div class="replyContainer">
+            <div class="reply">
+                <span class="postInfo">
+                    Anonymous {{ reply.created_at }} No.{{ reply.id }}
+                </span>
+                <div class="content">{{ reply.content }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</body>
+</html>
